@@ -1,10 +1,9 @@
-const express = require('express');
+import express from 'express';
+import router from './routes/index.js';
 const app = express();
 
 // Running server
-app.get('/', (req, res) => {
-    res.send('server running');
-});
+
 
 const port = 3000;
 
@@ -13,8 +12,9 @@ const port = 3000;
 app.use(express.json()); // Let express we're using JSON
 
 
-
+// Routes
+app.use(router);
 
 // Defining port
-app.listen(process.env.port || port);
-console.log('Web service is lsitening at port ' + (process.env.port || port));
+app.listen(process.env.PORT || port);
+console.log(`Server running at http://localhost:${process.env.PORT || port}`);
